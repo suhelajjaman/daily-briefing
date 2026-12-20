@@ -33,7 +33,7 @@ document.getElementById('newQuote').addEventListener('click', () => { qi = (qi +
 
 // Theme
 const root = document.documentElement;
-root.dataset.theme = localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+root.dataset.theme = localStorage.getItem('theme') || 'light';
 document.getElementById('theme').addEventListener('click', () => {
   root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
   localStorage.setItem('theme', root.dataset.theme);
