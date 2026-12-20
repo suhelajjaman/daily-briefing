@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Security News Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top-inner">
+      <div>
+        <p class="eyebrow">Live · free public sources</p>
+        <h1>Security News Dashboard</h1>
+        <p class="sub" id="updated">Loading…</p>
+      </div>
+      <button id="refresh" class="btn">↻ Refresh</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="stats">
+      <div class="stat"><b id="s-kev">–</b><span>Known exploited vulns (CISA)</span></div>
+      <div class="stat"><b id="s-week">–</b><span>Added in last 7 days</span></div>
+      <div class="stat"><b id="s-ransom">–</b><span>Linked to ransomware</span></div>
+      <div class="stat"><b id="s-news">–</b><span>News stories loaded</span></div>
+    </section>
+
+    <div class="grid">
+      <section class="card span2">
+        <div class="card-head">
+          <h2>Actively exploited (CISA KEV)</h2>
+          <input id="kev-search" type="search" placeholder="Filter: vendor, product, CVE…">
+        </div>
+        <ul class="list" id="kev"><li class="muted">Loading…</li></ul>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <h2>Security news</h2>
+          <select id="news-src"><option value="">All sources</option></select>
+        </div>
+        <ul class="list" id="news"><li class="muted">Loading…</li></ul>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <h2>Critical CVEs · last 3 days (NVD)</h2>
+        </div>
+        <ul class="list" id="nvd"><li class="muted">Loading…</li></ul>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <h2>infosec.exchange</h2>
+          <label class="toggle"><input type="checkbox" id="masto-filter" checked> security keywords only</label>
+        </div>
+        <ul class="list" id="masto"><li class="muted">Loading…</li></ul>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <h2>Hacker News · security</h2>
+        </div>
+        <ul class="list" id="hn"><li class="muted">Loading…</li></ul>
+      </section>
+    </div>
+  </main>
+
+  <footer class="wrap muted">
+    Sources: CISA KEV · NVD · The Hacker News, BleepingComputer, Krebs on Security, SecurityWeek (via rss2json) · infosec.exchange · Hacker News (Algolia).
+    Links open the original sources. No data is stored or sent anywhere.
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>

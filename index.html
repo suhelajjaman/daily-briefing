@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Daily Briefing</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top-inner">
+      <div>
+        <p class="eyebrow">Daily Briefing</p>
+        <h1 id="greeting">Good morning</h1>
+        <p class="date" id="date"></p>
+      </div>
+      <button id="theme" class="ghost" aria-label="Toggle dark mode">◐</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="card weather">
+      <h2>Weather <span class="muted" id="wplace"></span></h2>
+      <div class="weather-body">
+        <span class="temp" id="temp">22°</span>
+        <div>
+          <p class="big" id="wdesc">Partly cloudy</p>
+          <p class="muted" id="wmeta">High 25° · Low 16° · Light breeze</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Top Headlines <span class="muted" id="hsrc">(sample)</span></h2>
+      <ul class="headlines" id="headlines">
+        <li><span class="tag tech">Tech</span><div><a href="#">New open-source AI model released for developers</a><p class="muted">Sample summary text for the first headline goes here.</p></div></li>
+        <li><span class="tag biz">Business</span><div><a href="#">Markets open steady ahead of key economic data</a><p class="muted">Sample summary text for the second headline goes here.</p></div></li>
+        <li><span class="tag world">World</span><div><a href="#">Leaders gather for climate summit this week</a><p class="muted">Sample summary text for the third headline goes here.</p></div></li>
+        <li><span class="tag sci">Science</span><div><a href="#">Researchers announce breakthrough in battery storage</a><p class="muted">Sample summary text for the fourth headline goes here.</p></div></li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>Today's Schedule</h2>
+      <ul class="schedule">
+        <li><time>09:00</time><span>Team stand-up</span></li>
+        <li><time>11:30</time><span>Design review</span></li>
+        <li><time>14:00</time><span>Lunch with Sam</span></li>
+        <li><time>16:30</time><span>Plan next week</span></li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>Tasks <span class="muted" id="count"></span></h2>
+      <ul class="tasks" id="tasks">
+        <li><label><input type="checkbox"> Reply to important emails</label></li>
+        <li><label><input type="checkbox"> Finish project draft</label></li>
+        <li><label><input type="checkbox"> Go for a 20 minute walk</label></li>
+        <li><label><input type="checkbox"> Read for 15 minutes</label></li>
+      </ul>
+    </section>
+
+    <section class="card quote">
+      <h2>Quote of the Day</h2>
+      <blockquote id="quote"></blockquote>
+      <button id="newQuote" class="ghost">Another one</button>
+    </section>
+  </main>
+
+  <footer class="wrap muted">Weather by Open-Meteo · Headlines from Hacker News · Schedule and tasks are sample content</footer>
+  <script src="script.js"></script>
+</body>
+</html>
