@@ -88,3 +88,55 @@ async function loadHeadlines() {
   } catch (e) { console.warn('Headlines unavailable', e); }
 }
 loadHeadlines();
+
+// ---------- Top security headline ----------
+const SEC_FEEDS = [
+  ['The Hacker News', 'https://feeds.feedburner.com/TheHackersNews'],
+  ['BleepingComputer', 'https://www.bleepingcomputer.com/feed/'],
+  ['Krebs on Security', 'https://krebsonsecurity.com/feed/'],
+  ['SecurityWeek', 'https://feeds.feedburner.com/securityweek']
+];
+const plain = html => new DOMParser().parseFromString(html || '', 'text/html').body.textContent.replace(/\s+/g, ' ').trim();
+const agoText = d => {
+  const s = (Date.now() - d) / 1000;
+  return s < 3600 ? Math.max(1, Math.round(s / 60)) + 'm ago' : s < 86400 ? Math.round(s / 3600) + 'h ago' : Math.round(s / 86400) + 'd ago';
+};
+async function loadSecurityHeadline() {
+  const box = document.getElementById('sechead');
+  try {
+    const res = await Promise.allSettled(SEC_FEEDS.map(async ([src, url]) => {
+      const r = await fetch('https://api.rss2json.com/v1/api.json?rss_url=' + encodeURIComponent(url));
+      const d = await r.json();
+      if (d.status !== 'ok') throw new Error('feed error');
+      return d.items.map(i => ({ src, title: i.title, link: i.link,
+        date: new Date(String(i.pubDate).replace(' ', 'T') + 'Z'), desc: plain(i.description) }));
+    }));
+    const items = res.flatMap(r => r.status === 'fulfilled' ? r.value : [])
+      .filter(i => !isNaN(i.date)).sort((a, b) => b.date - a.date);
+    if (!items.length) throw new Error('no items');
+    const top = items[0];
+    box.replaceChildren();
+    const a = document.createElement('a');
+    a.className = 'sec-title'; a.href = top.link; a.target = '_blank'; a.rel = 'noopener noreferrer';
+    a.textContent = top.title;
+    box.appendChild(a);
+    if (top.desc) {
+      const p = document.createElement('p');
+      p.className = 'muted';
+      p.textContent = top.desc.length > 200 ? top.desc.slice(0, 199) + '…' : top.desc;
+      box.appendChild(p);
+    }
+    const m = document.createElement('div');
+    m.className = 'sec-meta';
+    const tag = document.createElement('span'); tag.className = 'sec-tag'; tag.textContent = top.src;
+    const t = document.createElement('span'); t.className = 'muted'; t.textContent = agoText(top.date);
+    m.append(tag, t);
+    box.appendChild(m);
+  } catch (e) {
+    box.replaceChildren();
+    const p = document.createElement('p'); p.className = 'muted';
+    p.textContent = 'Could not load the security headline right now. Open the dashboard for the latest news.';
+    box.appendChild(p);
+  }
+}
+loadSecurityHeadline();
