@@ -114,24 +114,26 @@ async function loadSecurityHeadline() {
     const items = res.flatMap(r => r.status === 'fulfilled' ? r.value : [])
       .filter(i => !isNaN(i.date)).sort((a, b) => b.date - a.date);
     if (!items.length) throw new Error('no items');
-    const top = items[0];
+    const seen = new Set();
+    const top = items.filter(i => !seen.has(i.link) && seen.add(i.link)).slice(0, 5);
     box.replaceChildren();
-    const a = document.createElement('a');
-    a.className = 'sec-title'; a.href = top.link; a.target = '_blank'; a.rel = 'noopener noreferrer';
-    a.textContent = top.title;
-    box.appendChild(a);
-    if (top.desc) {
-      const p = document.createElement('p');
-      p.className = 'muted';
-      p.textContent = top.desc.length > 200 ? top.desc.slice(0, 199) + '…' : top.desc;
-      box.appendChild(p);
+    const ul = document.createElement('ul');
+    ul.className = 'sec-list';
+    for (const it of top) {
+      const li = document.createElement('li');
+      const a = document.createElement('a');
+      a.className = 'sec-title'; a.href = it.link; a.target = '_blank'; a.rel = 'noopener noreferrer';
+      a.textContent = it.title;
+      li.appendChild(a);
+      const m = document.createElement('div');
+      m.className = 'sec-meta';
+      const tag = document.createElement('span'); tag.className = 'sec-tag'; tag.textContent = it.src;
+      const t = document.createElement('span'); t.className = 'muted'; t.textContent = agoText(it.date);
+      m.append(tag, t);
+      li.appendChild(m);
+      ul.appendChild(li);
     }
-    const m = document.createElement('div');
-    m.className = 'sec-meta';
-    const tag = document.createElement('span'); tag.className = 'sec-tag'; tag.textContent = top.src;
-    const t = document.createElement('span'); t.className = 'muted'; t.textContent = agoText(top.date);
-    m.append(tag, t);
-    box.appendChild(m);
+    box.appendChild(ul);
   } catch (e) {
     box.replaceChildren();
     const p = document.createElement('p'); p.className = 'muted';
